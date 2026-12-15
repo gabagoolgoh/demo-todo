@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks 002: Show how many are left</title>
+  <meta name="makase-status" content="Complete">
+  <meta name="makase-type" content="code">
+  <meta name="makase-id" content="002">
+  <link rel="stylesheet" href="../assets/spec.css">
+</head>
+<body>
+<main class="doc">
+
+  <h1>Tasks 002: Show how many are left</h1>
+
+  <dl class="meta">
+    <dt>Status</dt><dd><span class="badge complete">Complete</span></dd>
+    <dt>Spec</dt><dd><a href="spec.html">Show how many are left</a></dd>
+  </dl>
+
+<h2>What shipped</h2>
+<p>Under the heading, the page now shows how many to-dos are left as "N left", "1 left" or "Nothing left", counting only those whose <code>done</code> flag is not set, so adding a to-do raises the count by one.</p>
+
+<table class="groups">
+  <tr><td>A</td><td>Show how many to-dos are left</td></tr>
+</table>
+
+<ol class="tasks">
+  <li data-group="A">☑ <strong>A1. <code>tests/test_main.py</code>: a <code>TestClient</code> test that the page shows <q>4 left</q> for the starter to-dos and <q>5 left</q> after adding one.</strong><br>✓ <code>uv run pytest tests/test_main.py::test_the_page_shows_how_many_are_left</code> — 1 failed as expected before the rendering change: <code>assert '4 left' in ...</code>.</li>
+  <li data-group="A">☑ <strong>A2. <code>tests/test_main.py</code>: a test that marks every to-do done and checks the page says <q>Nothing left</q>.</strong><br>✓ <code>uv run pytest tests/test_main.py::test_nothing_is_left_when_every_todo_is_done</code> — 1 failed as expected before the rendering change: <code>assert 'Nothing left' in ...</code>.</li>
+  <li data-group="A">☑ <strong>A3. <code>app/main.py</code>: render a line under the heading counting to-dos whose <code>done</code> flag is not set, as <q>N left</q>, <q>1 left</q>, or <q>Nothing left</q>.</strong><br>✓ <code>uv run pytest tests/test_main.py</code> — 9 passed, including both new tests.</li>
+</ol>
+
+</main>
+</body>
+</html>

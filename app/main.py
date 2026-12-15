@@ -62,6 +62,14 @@ def item(todo: Todo) -> str:
     return f'      <li class="todo">{title} {done}</li>'
 
 
+def left() -> str:
+    """How many to-dos are not done yet, as the line shown under the heading."""
+    count = sum(1 for todo in todos if not todo.done)
+    if count == 0:
+        return "Nothing left"
+    return f"{count} left"
+
+
 def render() -> str:
     """The whole page, as one HTML string."""
     items = "\n".join(item(todo) for todo in todos)
@@ -84,6 +92,7 @@ def render() -> str:
 <body>
   <main>
     <h1>To-dos</h1>
+    <p class="left">{left()}</p>
     <ul>
 {items}
     </ul>
