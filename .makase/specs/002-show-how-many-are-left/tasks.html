@@ -24,9 +24,9 @@
 </table>
 
 <ol class="tasks">
-  <li data-group="A">☐ <strong>A1. <code>tests/test_main.py</code>: a <code>TestClient</code> test that the page shows <q>4 left</q> for the starter to-dos and <q>5 left</q> after adding one.</strong></li>
-  <li data-group="A">☐ <strong>A2. <code>tests/test_main.py</code>: a test that marks every to-do done and checks the page says <q>Nothing left</q>.</strong></li>
-  <li data-group="A">☐ <strong>A3. <code>app/main.py</code>: render a line under the heading counting to-dos whose <code>done</code> flag is not set, as <q>N left</q>, <q>1 left</q>, or <q>Nothing left</q>.</strong></li>
+  <li data-group="A">☑ <strong>A1. <code>tests/test_main.py</code>: a <code>TestClient</code> test that the page shows <q>4 left</q> for the starter to-dos and <q>5 left</q> after adding one.</strong><br>✓ <code>uv run pytest tests/test_main.py::test_the_page_shows_how_many_are_left</code> — 1 failed as expected before the rendering change: <code>assert '4 left' in ...</code>.</li>
+  <li data-group="A">☑ <strong>A2. <code>tests/test_main.py</code>: a test that marks every to-do done and checks the page says <q>Nothing left</q>.</strong><br>✓ <code>uv run pytest tests/test_main.py::test_nothing_is_left_when_every_todo_is_done</code> — 1 failed as expected before the rendering change: <code>assert 'Nothing left' in ...</code>.</li>
+  <li data-group="A">☑ <strong>A3. <code>app/main.py</code>: render a line under the heading counting to-dos whose <code>done</code> flag is not set, as <q>N left</q>, <q>1 left</q>, or <q>Nothing left</q>.</strong><br>✓ <code>uv run pytest tests/test_main.py</code> — 9 passed, including both new tests.</li>
 </ol>
 
 </main>

@@ -31,6 +31,21 @@ def test_adding_a_todo_shows_it_on_the_page() -> None:
     assert "Fix the bike" in client.get("/").text
 
 
+def test_the_page_shows_how_many_are_left() -> None:
+    assert "4 left" in client.get("/").text
+
+    client.post("/todos", data={"title": "Fix the bike"}, follow_redirects=False)
+
+    assert "5 left" in client.get("/").text
+
+
+def test_nothing_is_left_when_every_todo_is_done() -> None:
+    for todo in main.todos:
+        todo.done = True
+
+    assert "Nothing left" in client.get("/").text
+
+
 def test_a_blank_title_is_ignored() -> None:
     before = client.get("/").text
 
